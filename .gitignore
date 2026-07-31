@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment / secrets
+.env
+
+# Project-specific generated data (จะสร้างใหม่ได้เสมอ ไม่ควรเก็บใน git)
+sample_frames/
+*.duckdb
+*.db
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Model weights (Week 2) - ไฟล์ใหญ่ ไม่ควร commit ขึ้น GitHub
+*.pt
+*.onnx

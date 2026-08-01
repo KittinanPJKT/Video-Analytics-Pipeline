@@ -1,3 +1,6 @@
 # Week 1: Stream Acquisition & Setup
 yt-dlp>=2024.1.0
 opencv-python>=4.8.0
+
+# Week 2: Computer Vision & Tracking
+ultralytics>=8.2.0

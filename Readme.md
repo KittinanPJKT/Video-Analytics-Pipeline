@@ -1,4 +1,4 @@
-# Real-Time Video Analytics Pipeline 
+# Real-Time Video Analytics Pipeline 🎥🚶
 
 End-to-end pipeline สำหรับตรวจจับและนับคนข้ามทางม้าลายแบบ Real-Time
 จาก YouTube Live Stream (CCTV ทางม้าลายในญี่ปุ่น) พร้อมบันทึกข้อมูล
@@ -13,7 +13,7 @@ Time-series และแสดงผลผ่าน Dashboard
 
 ## Progress
 - [x] Week 1: Stream Acquisition & Setup
-- [ ] Week 2: Computer Vision & Tracking Logic
+- [~] Week 2: Computer Vision & Tracking Logic (detection ใช้งานได้ กำลังจูน confidence/imgsz ให้แม่นขึ้น)
 - [ ] Week 3: Data Engineering & Database Design
 - [ ] Week 4: Control API & Process Management
 - [ ] Week 5: Dashboard & Visualization
@@ -51,3 +51,15 @@ python week1_stream_capture.py "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
 ```
 
 กด `q` เพื่อออกจากโปรแกรม
+
+## Week 2: Computer Vision & Tracking Logic
+
+```bash
+python week2_detection_tracking.py "https://www.youtube.com/watch?v=YOUR_VIDEO_ID"
+```
+
+- ตรวจจับคนด้วย YOLO11 + ติดตาม ID ด้วย ByteTrack (ผ่าน `model.track()`)
+- นับคนข้าม virtual line (ปรับตำแหน่งเส้นได้ที่ `DEFAULT_LINE_Y_RATIO` ในไฟล์)
+- ใช้ `threaded_stream.py` (VideoStreamReader) แก้ปัญหา buffer สะสม/ดีเลย์จาก Week 1
+- ปรับ `CONFIDENCE_THRESHOLD`, `IMG_SIZE`, `STREAM_QUALITY` ได้ตามความเหมาะสมของมุมกล้อง
+  (ค่า default ปรับมาสำหรับกล้องมุมสูงที่คนตัวเล็กในเฟรม)
